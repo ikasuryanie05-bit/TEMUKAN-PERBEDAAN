@@ -1,0 +1,43 @@
+:root{--bg:#e6f2ee;--ink:#0f3d3a;--card:#fff;--gold:#e8a91f;--ok:#12a150;--bad:#e5484d;--pip:#b9d3cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2523;--ink:#eaf6f2;--card:#163733;--pip:#2c5650}}
+:root[data-theme="dark"]{--bg:#0c2523;--ink:#eaf6f2;--card:#163733;--pip:#2c5650}
+html{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+main{max-width:1162px;margin:0 auto;padding:14px 12px 28px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between;margin-bottom:12px}
+h1{font-size:1.5rem;margin:0;font-weight:600}
+.pips{display:flex;gap:6px;flex-wrap:wrap}
+.pip{width:18px;height:18px;border-radius:50%;background:var(--pip);transition:background .25s,transform .25s}
+.pip.on{background:var(--ok);transform:scale(1.15)}
+.meta{display:flex;align-items:center;gap:10px;font-size:1rem;flex-wrap:wrap}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:8px 16px;background:var(--gold);color:#2b1d00;cursor:pointer}
+button.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--pip)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage{position:relative;width:100%;max-width:1162px;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--card);line-height:0;touch-action:manipulation}
+.stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.stage.shake{animation:sh .4s}
+@keyframes sh{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.found{fill:rgba(18,161,80,.2);stroke:#12a150;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.ring{fill:none;stroke:#12a150;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:rg .8s forwards}
+@keyframes rg{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.tick{font:600 54px 'Fredoka',sans-serif;fill:#12a150;stroke:#fff;stroke-width:6;paint-order:stroke;animation:tk 1s forwards}
+@keyframes tk{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.miss{stroke:#e5484d;stroke-width:9;stroke-linecap:round;animation:f .8s forwards}
+.hint{fill:none;stroke:#e8a91f;stroke-width:6;stroke-dasharray:14 10;animation:f 1.6s forwards}
+@keyframes f{0%,70%{opacity:1}100%{opacity:0}}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:var(--bad);color:#fff;padding:16px 26px;border-radius:18px;font-size:1.3rem;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:all .25s;z-index:30;max-width:88vw}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.party{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(10,30,28,.55)}
+.party.show{display:flex}
+.card{position:relative;z-index:3;background:var(--card);color:var(--ink);border-radius:24px;padding:28px 30px;text-align:center;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.card h2{margin:0 0 6px;font-size:2rem;font-weight:600}
+.card p{margin:0 0 16px;font-size:1.1rem}
+#cf{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.balloon{position:absolute;bottom:-140px;width:56px;height:70px;border-radius:50% 50% 48% 48%;z-index:2;animation:up linear forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:rgba(255,255,255,.7)}
+@keyframes up{to{transform:translateY(-130vh) translateX(var(--dx,0))}}
+@media (prefers-reduced-motion:reduce){.pip{transition:none}.stage.shake{animation:none}}

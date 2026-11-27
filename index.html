@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cari Perbedaannya</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="bar">
+  <h1>Cari Perbedaannya</h1>
+  <div class="pips" id="pips" aria-label="Perbedaan yang sudah ditemukan"></div>
+  <div class="meta"><span id="count"></span><span id="wrong"></span>
+    <button class="alt" id="hint" type="button">Petunjuk</button>
+    <button class="alt" id="reset" type="button">Ulang</button></div>
+</div>
+<div class="stage" id="stage">
+  <img alt="Dua gambar suasana halaman rumah di Bali, cari perbedaan di antara keduanya" src="gambar.jpg">
+  <svg id="ov" viewBox="0 0 1162 1122" preserveAspectRatio="none"></svg>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="party" id="party">
+  <canvas id="cf"></canvas>
+  <div class="card"><h2>🎉 YEAY KAMU BERHASIL! 🎉</h2><p>Semua perbedaan sudah ketemu. Hebat!</p><button id="again" type="button">Main lagi</button></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
